@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in | Matiya Student Management System</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-brand"><span class="brand-mark">M</span></div>
+    <div class="eyebrow">MATIYA STUDENT PORTAL</div>
+    <h1>Welcome back</h1>
+    <p class="muted login-subtitle">Sign in to manage student records.</p>
+    <div class="alert login-error" th:if="${param.error}">Invalid username or password. Please try again.</div>
+    <div class="alert success" th:if="${param.logout}">You have been signed out successfully.</div>
+    <form th:action="@{/login}" method="post" class="login-form">
+      <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary login-button" type="submit">Sign in</button>
+    </form>
+    <p class="login-footnote">Authorised administrators only.</p>
+  </main>
+</body>
+</html>
